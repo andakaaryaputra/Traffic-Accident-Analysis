@@ -1,0 +1,5 @@
+step,rows_before,rows_after,rows_removed,values_modified,reason
+clean_timestamps,500000,500000,0,0,Konversi Start_Time/End_Time ke datetime (format='mixed'); End_Time < Start_Time diubah ke NaT.
+remove_duplicates,500000,500000,0,0,Hapus baris duplikat persis atau ID duplikat untuk menjaga keunikan observasi.
+sanitize_numeric_outliers,500000,500000,0,108,Nilai sensor cuaca di luar batas fisik wajar diubah menjadi NaN tanpa menghapus baris.
+standardize_categorical_text,500000,500000,0,117090,"Standarisasi spasi teks dan penyatuan alias Wind_Direction (CALM->Calm, VAR->Variable, North->N, dll.)."
