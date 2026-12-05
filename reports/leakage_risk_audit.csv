@@ -1,0 +1,47 @@
+column,dtype,risk_category,reason
+ID,str,Non-Informative / Bias,Identifier unik baris; tidak memiliki makna prediktif.
+Source,str,Non-Informative / Bias,"Sumber pelaporan (Source1/2/3); membawa bias cakupan pencatatan, bukan karakteristik kejadian."
+Severity,int64,Target,Variabel target yang diprediksi (Severity 1-4).
+Start_Time,str,Candidate Feature,Tersedia saat atau sebelum kejadian tercatat; aman dari leakage langsung.
+End_Time,str,Leakage / Post-Event,Waktu selesai kejadian; hanya diketahui setelah insiden berakhir (bocor durasi/keparahan).
+Start_Lat,float64,Candidate Feature,Tersedia saat atau sebelum kejadian tercatat; aman dari leakage langsung.
+Start_Lng,float64,Candidate Feature,Tersedia saat atau sebelum kejadian tercatat; aman dari leakage langsung.
+End_Lat,float64,Leakage / Post-Event,Koordinat akhir kemacetan; dipengaruhi panjang dampak insiden.
+End_Lng,float64,Leakage / Post-Event,Koordinat akhir kemacetan; dipengaruhi panjang dampak insiden.
+Distance(mi),float64,Leakage / Post-Event,Panjang ruas jalan terdampak; berkorelasi langsung dengan tingkat keparahan.
+Description,str,Leakage / Post-Event,"Teks laporan bisa memuat informasi dampak, penutupan jalur, atau durasi."
+Street,str,Candidate Feature,Tersedia saat atau sebelum kejadian tercatat; aman dari leakage langsung.
+City,str,Candidate Feature,Tersedia saat atau sebelum kejadian tercatat; aman dari leakage langsung.
+County,str,Candidate Feature,Tersedia saat atau sebelum kejadian tercatat; aman dari leakage langsung.
+State,str,Candidate Feature,Tersedia saat atau sebelum kejadian tercatat; aman dari leakage langsung.
+Zipcode,str,Candidate Feature,Tersedia saat atau sebelum kejadian tercatat; aman dari leakage langsung.
+Country,str,Non-Informative / Bias,Konstan bernilai 'US' (tidak informatif).
+Timezone,str,Candidate Feature,Tersedia saat atau sebelum kejadian tercatat; aman dari leakage langsung.
+Airport_Code,str,Candidate Feature,Tersedia saat atau sebelum kejadian tercatat; aman dari leakage langsung.
+Weather_Timestamp,str,Auxiliary Timestamp,"Waktu pengamatan stasiun cuaca; berguna untuk validasi, bukan fitur langsung."
+Temperature(F),float64,Candidate Feature,Tersedia saat atau sebelum kejadian tercatat; aman dari leakage langsung.
+Wind_Chill(F),float64,Candidate Feature,Tersedia saat atau sebelum kejadian tercatat; aman dari leakage langsung.
+Humidity(%),float64,Candidate Feature,Tersedia saat atau sebelum kejadian tercatat; aman dari leakage langsung.
+Pressure(in),float64,Candidate Feature,Tersedia saat atau sebelum kejadian tercatat; aman dari leakage langsung.
+Visibility(mi),float64,Candidate Feature,Tersedia saat atau sebelum kejadian tercatat; aman dari leakage langsung.
+Wind_Direction,str,Candidate Feature,Tersedia saat atau sebelum kejadian tercatat; aman dari leakage langsung.
+Wind_Speed(mph),float64,Candidate Feature,Tersedia saat atau sebelum kejadian tercatat; aman dari leakage langsung.
+Precipitation(in),float64,Candidate Feature,Tersedia saat atau sebelum kejadian tercatat; aman dari leakage langsung.
+Weather_Condition,str,Candidate Feature,Tersedia saat atau sebelum kejadian tercatat; aman dari leakage langsung.
+Amenity,bool,Candidate Feature,Tersedia saat atau sebelum kejadian tercatat; aman dari leakage langsung.
+Bump,bool,Candidate Feature,Tersedia saat atau sebelum kejadian tercatat; aman dari leakage langsung.
+Crossing,bool,Candidate Feature,Tersedia saat atau sebelum kejadian tercatat; aman dari leakage langsung.
+Give_Way,bool,Candidate Feature,Tersedia saat atau sebelum kejadian tercatat; aman dari leakage langsung.
+Junction,bool,Candidate Feature,Tersedia saat atau sebelum kejadian tercatat; aman dari leakage langsung.
+No_Exit,bool,Candidate Feature,Tersedia saat atau sebelum kejadian tercatat; aman dari leakage langsung.
+Railway,bool,Candidate Feature,Tersedia saat atau sebelum kejadian tercatat; aman dari leakage langsung.
+Roundabout,bool,Candidate Feature,Tersedia saat atau sebelum kejadian tercatat; aman dari leakage langsung.
+Station,bool,Candidate Feature,Tersedia saat atau sebelum kejadian tercatat; aman dari leakage langsung.
+Stop,bool,Candidate Feature,Tersedia saat atau sebelum kejadian tercatat; aman dari leakage langsung.
+Traffic_Calming,bool,Candidate Feature,Tersedia saat atau sebelum kejadian tercatat; aman dari leakage langsung.
+Traffic_Signal,bool,Candidate Feature,Tersedia saat atau sebelum kejadian tercatat; aman dari leakage langsung.
+Turning_Loop,bool,Non-Informative / Bias,Perlu cek varians; sering konstan False di US Accidents.
+Sunrise_Sunset,str,Candidate Feature,Tersedia saat atau sebelum kejadian tercatat; aman dari leakage langsung.
+Civil_Twilight,str,Candidate Feature,Tersedia saat atau sebelum kejadian tercatat; aman dari leakage langsung.
+Nautical_Twilight,str,Candidate Feature,Tersedia saat atau sebelum kejadian tercatat; aman dari leakage langsung.
+Astronomical_Twilight,str,Candidate Feature,Tersedia saat atau sebelum kejadian tercatat; aman dari leakage langsung.

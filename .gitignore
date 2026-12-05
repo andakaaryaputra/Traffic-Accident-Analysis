@@ -1,0 +1,20 @@
+# Raw and sampled datasets (too large for GitHub)
+US_Accidents_March23.csv
+data/
+
+# Python cache and environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
