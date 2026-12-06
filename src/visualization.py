@@ -171,3 +171,88 @@ def plot_severity_by_hour_and_daylight(
     axes[1].legend(title="Severity", loc="upper right", fontsize=8)
 
     return _save_figure(fig, output_path)
+
+
+def plot_top_states_and_cities(
+    top_states: pd.DataFrame,
+    top_cities: pd.DataFrame,
+    output_path: Path | None = None,
+) -> plt.Figure:
+    """Plot Top 10 States and Top 10 Cities by accident count."""
+    fig, axes = plt.subplots(1, 2, figsize=(13, 5))
+
+    st_sorted = top_states.sort_values("count", ascending=True)
+    axes[0].barh(st_sorted["State"], st_sorted["count"], color="#0072B2")
+    axes[0].set_title("Top 10 State Berdasarkan Jumlah Kejadian", fontsize=11, fontweight="bold")
+    axes[0].set_xlabel("Jumlah Kejadian (baris)")
+    axes[0].set_ylabel("State")
+
+    ct_sorted = top_cities.sort_values("count", ascending=True)
+    axes[1].barh(ct_sorted["City"], ct_sorted["count"], color="#009E73")
+    axes[1].set_title("Top 10 City Berdasarkan Jumlah Kejadian", fontsize=11, fontweight="bold")
+    axes[1].set_xlabel("Jumlah Kejadian (baris)")
+    axes[1].set_ylabel("City")
+
+    return _save_figure(fig, output_path)
+
+
+def plot_us_accident_map(
+    geo_sample: pd.DataFrame,
+    output_path: Path | None = None,
+) -> plt.Figure:
+    """Plot spatial distribution of accidents across the contiguous US."""
+    fig, ax = plt.subplots(figsize=(11, 6))
+    palette = {1: "#56B4E9", 2: "#0072B2", 3: "#E69F00", 4: "#D55E00"}
+    for sev in sorted(geo_sample["Severity"].unique()):
+        sub = geo_sample[geo_sample["Severity"] == sev]
+        ax.scatter(
+            sub["Start_Lng"],
+            sub["Start_Lat"],
+            s=3,
+            alpha=0.25,
+            color=palette.get(int(sev), "#333333"),
+            label=f"Severity {int(sev)}",
+        )
+    ax.set_title("Peta Sebaran Geografis Kecelakaan (Subsampel 50.000 Titik)", fontsize=12, fontweight="bold")
+    ax.set_xlabel("Longitude (Start_Lng)")
+    ax.set_ylabel("Latitude (Start_Lat)")
+    ax.set_xlim(-126, -66)
+    ax.set_ylim(24, 50)
+    ax.legend(markerscale=4, framealpha=0.9)
+    return _save_figure(fig, output_path)
+
+
+def plot_weather_severity_proportions(
+    sev_weather_pct: pd.DataFrame,
+    output_path: Path | None = None,
+) -> plt.Figure:
+    """Plot stacked horizontal bar chart of Severity (%) by weather_category."""
+    fig, ax = plt.subplots(figsize=(10, 5.2))
+    sev_weather_pct.plot(kind="barh", stacked=True, ax=ax, colormap="cividis", width=0.75)
+    ax.set_title("Proporsi Severity (%) Menurut Kategori Cuaca", fontsize=12, fontweight="bold")
+    ax.set_xlabel("Proporsi (%)")
+    ax.set_ylabel("Kategori Cuaca (weather_category)")
+    ax.set_xlim(0, 100)
+    ax.legend(title="Severity", bbox_to_anchor=(1.02, 1), loc="upper left")
+    return _save_figure(fig, output_path)
+
+
+def plot_road_features_high_severity(
+    road_summary: pd.DataFrame,
+    output_path: Path | None = None,
+) -> plt.Figure:
+    """Compare Severity 3+4 (%) when each road feature is True vs False."""
+    top_road = road_summary.head(8).sort_values("high_sev_pct_true", ascending=True)
+    y_pos = range(len(top_road))
+    height = 0.36
+
+    fig, ax = plt.subplots(figsize=(10, 5.5))
+    ax.barh([y + height / 2 for y in y_pos], top_road["high_sev_pct_true"], height=height, label="Fitur = True", color="#D55E00")
+    ax.barh([y - height / 2 for y in y_pos], top_road["high_sev_pct_false"], height=height, label="Fitur = False", color="#0072B2")
+    ax.set_yticks(list(y_pos))
+    ax.set_yticklabels(top_road["road_feature"])
+    ax.set_title("Proporsi Severity Tinggi (3 & 4) Menurut Fitur Jalan", fontsize=12, fontweight="bold")
+    ax.set_xlabel("Proporsi Severity 3 & 4 (%)")
+    ax.set_ylabel("Fitur Kondisi Jalan")
+    ax.legend()
+    return _save_figure(fig, output_path)

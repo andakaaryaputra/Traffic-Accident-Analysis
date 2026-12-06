@@ -1,0 +1,6 @@
+feature,kruskal_H,p_value,median_sev_1,median_sev_2,median_sev_3,median_sev_4
+Temperature(F),1810.34,0.0,73.0,64.0,64.9,61.0
+Visibility(mi),140.32,3.216873931430337e-30,10.0,10.0,10.0,10.0
+Humidity(%),242.77,2.4007498782533683e-52,67.0,67.0,68.0,70.0
+Wind_Speed(mph),1331.71,1.9380838723019603e-288,7.0,7.0,8.0,7.0
+Precipitation(in),2474.64,0.0,0.0,0.0,0.0,0.0

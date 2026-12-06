@@ -28,6 +28,30 @@ NUMERIC_VALID_BOUNDS: dict[str, tuple[float, float]] = {
 MORNING_RUSH_HOURS: tuple[int, ...] = (7, 8, 9)
 EVENING_RUSH_HOURS: tuple[int, ...] = (16, 17, 18, 19)
 
+# Week 4 analysis constants
+GEO_MAP_SAMPLE_SIZE: int = 50_000
+WEATHER_NUMERIC_COLS: tuple[str, ...] = (
+    "Temperature(F)",
+    "Visibility(mi)",
+    "Humidity(%)",
+    "Wind_Speed(mph)",
+    "Precipitation(in)",
+)
+ROAD_FEATURE_COLS: tuple[str, ...] = (
+    "Traffic_Signal",
+    "Crossing",
+    "Junction",
+    "Stop",
+    "Station",
+    "Amenity",
+    "Railway",
+    "Give_Way",
+    "No_Exit",
+    "Traffic_Calming",
+    "Bump",
+    "Roundabout",
+)
+
 # Sampling & reproducibility
 SAMPLE_SIZE: int = 500_000
 RANDOM_STATE: int = 42
