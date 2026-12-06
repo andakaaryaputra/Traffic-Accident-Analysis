@@ -9,7 +9,9 @@ DATA_DIR: Path = PROJECT_ROOT / "data"
 SAMPLE_DATA_PATH: Path = DATA_DIR / "us_accidents_sample_500k.csv"
 CLEAN_DATA_PATH: Path = DATA_DIR / "us_accidents_clean.csv"
 REPORTS_DIR: Path = PROJECT_ROOT / "reports"
+FIGURES_DIR: Path = REPORTS_DIR / "figures"
 DOCS_DIR: Path = PROJECT_ROOT / "docs"
+FIGURE_DPI: int = 150
 
 # Physical validity bounds for sensor/weather columns (outside -> NaN)
 NUMERIC_VALID_BOUNDS: dict[str, tuple[float, float]] = {
