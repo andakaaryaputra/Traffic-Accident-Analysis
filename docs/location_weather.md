@@ -1,4 +1,4 @@
-# Ringkasan Analisis Lokasi, Cuaca, dan Kondisi Jalan (Minggu 4)
+# Ringkasan Analisis Lokasi, Cuaca, dan Kondisi Jalan 
 
 Seluruh temuan berikut disusun menggunakan **bahasa asosiasi** berdasarkan sampel bersih 500.000 baris (`us_accidents_clean.csv`).
 

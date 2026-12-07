@@ -69,6 +69,7 @@ def build_preprocessing_pipeline(
     numeric_cols: list[str],
     categorical_cols: list[str],
     bool_cols: list[str],
+    sparse_output: bool = True,
 ) -> ColumnTransformer:
     """Build a ColumnTransformer that fits imputation/encoding/scaling on train only."""
     numeric_pipe = Pipeline(
@@ -80,7 +81,7 @@ def build_preprocessing_pipeline(
     categorical_pipe = Pipeline(
         steps=[
             ("imputer", SimpleImputer(strategy="constant", fill_value="Unknown")),
-            ("encoder", OneHotEncoder(handle_unknown="ignore", sparse_output=True)),
+            ("encoder", OneHotEncoder(handle_unknown="ignore", sparse_output=sparse_output)),
         ]
     )
     bool_pipe = Pipeline(

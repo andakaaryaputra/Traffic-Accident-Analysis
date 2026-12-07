@@ -10,6 +10,7 @@ SAMPLE_DATA_PATH: Path = DATA_DIR / "us_accidents_sample_500k.csv"
 CLEAN_DATA_PATH: Path = DATA_DIR / "us_accidents_clean.csv"
 REPORTS_DIR: Path = PROJECT_ROOT / "reports"
 FIGURES_DIR: Path = REPORTS_DIR / "figures"
+MODELS_DIR: Path = PROJECT_ROOT / "models"
 DOCS_DIR: Path = PROJECT_ROOT / "docs"
 FIGURE_DPI: int = 150
 
@@ -50,6 +51,46 @@ ROAD_FEATURE_COLS: tuple[str, ...] = (
     "Traffic_Calming",
     "Bump",
     "Roundabout",
+)
+
+# Week 5 modeling configuration (29 leak-free features)
+TEST_SIZE: float = 0.2
+CV_FOLDS: int = 3
+TEMPORAL_SPLIT_YEAR: int = 2022
+MODEL_NUMERIC_COLS: tuple[str, ...] = (
+    "Start_Lat",
+    "Start_Lng",
+    "Temperature(F)",
+    "Wind_Chill(F)",
+    "Humidity(%)",
+    "Pressure(in)",
+    "Visibility(mi)",
+    "Wind_Speed(mph)",
+    "Precipitation(in)",
+    "hour",
+    "day_of_week",
+    "month",
+)
+MODEL_CATEGORICAL_COLS: tuple[str, ...] = (
+    "weather_category",
+    "Wind_Direction",
+    "Sunrise_Sunset",
+    "Timezone",
+    "State",
+)
+MODEL_BOOL_COLS: tuple[str, ...] = (
+    "is_weekend",
+    "is_rush_hour",
+    "Traffic_Signal",
+    "Crossing",
+    "Junction",
+    "Stop",
+    "Station",
+    "Amenity",
+    "Railway",
+    "Give_Way",
+    "No_Exit",
+    "Traffic_Calming",
 )
 
 # Sampling & reproducibility

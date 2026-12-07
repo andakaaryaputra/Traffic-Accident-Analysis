@@ -1,6 +1,7 @@
 # Raw and sampled datasets (too large for GitHub)
 US_Accidents_March23.csv
 data/
+models/
 
 # Python cache and environments
 __pycache__/

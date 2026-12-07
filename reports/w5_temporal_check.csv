@@ -1,0 +1,2 @@
+model,f1_macro,f1_weighted,accuracy,roc_auc_ovr_macro
+hist_gradient_boosting_temporal,0.2513,0.6246,0.5105,0.6947

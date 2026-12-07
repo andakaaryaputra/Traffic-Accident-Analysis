@@ -1,4 +1,4 @@
-# Ringkasan Temuan EDA & Tren Waktu (Minggu 3)
+# Ringkasan Temuan EDA & Tren Waktu 
 
 Seluruh temuan berikut disusun menggunakan **bahasa asosiasi** berdasarkan sampel bersih 500.000 baris (`us_accidents_clean.csv`).
 

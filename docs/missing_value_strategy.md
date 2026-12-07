@@ -1,4 +1,4 @@
-# Strategi Penanganan Missing Value — US Accidents (Minggu 2)
+# Strategi Penanganan Missing Value — US Accidents 
 
 Setiap keputusan penanganan *missing value* didasarkan pada pola *missingness* (berdasarkan `Source`, `Year`, dan stasiun cuaca) tanpa mengarang nilai.
 
