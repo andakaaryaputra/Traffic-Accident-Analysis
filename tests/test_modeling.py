@@ -1,4 +1,4 @@
-"""Unit tests for Week 5 modeling, leakage audit, and multi-metric evaluation."""
+"""Unit tests for modeling, leakage audit, and multi-metric evaluation."""
 
 import tempfile
 import unittest
@@ -10,7 +10,12 @@ import pandas as pd
 
 matplotlib.use("Agg")
 
-from src.evaluation import evaluate_classifier, plot_normalized_confusion_matrix
+from src.evaluation import (
+    compute_permutation_importance,
+    evaluate_classifier,
+    plot_normalized_confusion_matrix,
+    plot_permutation_importance,
+)
 from src.features import split_features_target
 from src.modeling import (
     audit_feature_list_for_leakage,
@@ -87,8 +92,13 @@ class TestWeek5Modeling(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmpdir:
             out = Path(tmpdir) / "cm.png"
             plot_normalized_confusion_matrix(cm, sorted(y_te.unique()), "logistic_regression", out)
+            imp_df = compute_permutation_importance(pipes["logistic_regression"], X_te, y_te, n_repeats=2)
+            self.assertEqual(len(imp_df), len(features))
+            imp_png = Path(tmpdir) / "imp.png"
+            plot_permutation_importance(imp_df, top_n=5, output_path=imp_png)
             plt.close("all")
             self.assertTrue(out.exists())
+            self.assertTrue(imp_png.exists())
 
         X_tr_t, X_te_t, _, _ = temporal_train_test_split(df, features, split_year=2022)
         self.assertEqual(len(X_tr_t), 20)

@@ -54,16 +54,17 @@ def load_sample_by_indices(
     ptr = 0
     n_indices = len(sample_indices)
 
-    for chunk in pd.read_csv(csv_path, chunksize=chunk_size, low_memory=False):
-        chunk_end = offset + len(chunk)
-        next_ptr = int(np.searchsorted(sample_indices, chunk_end, side="left"))
-        if next_ptr > ptr:
-            local_idx = sample_indices[ptr:next_ptr] - offset
-            sampled_chunks.append(chunk.iloc[local_idx])
-            ptr = next_ptr
-        offset = chunk_end
-        if ptr >= n_indices:
-            break
+    with pd.read_csv(csv_path, chunksize=chunk_size, low_memory=False) as reader:
+        for chunk in reader:
+            chunk_end = offset + len(chunk)
+            next_ptr = int(np.searchsorted(sample_indices, chunk_end, side="left"))
+            if next_ptr > ptr:
+                local_idx = sample_indices[ptr:next_ptr] - offset
+                sampled_chunks.append(chunk.iloc[local_idx])
+                ptr = next_ptr
+            offset = chunk_end
+            if ptr >= n_indices:
+                break
 
     result = pd.concat(sampled_chunks, ignore_index=True)
     logger.info("Loaded %d sampled rows", len(result))

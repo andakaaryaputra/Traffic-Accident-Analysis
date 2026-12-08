@@ -1,4 +1,4 @@
-"""Unit tests for Week 3 EDA aggregations and visualization functions."""
+"""Unit tests for EDA aggregations and visualization functions."""
 
 import tempfile
 import unittest

@@ -1,4 +1,4 @@
-"""Unit tests for Week 4 geographic, weather, and road-condition analysis."""
+"""Unit tests for geographic, weather, and road-condition analysis."""
 
 import tempfile
 import unittest

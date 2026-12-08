@@ -1,4 +1,4 @@
-"""Unit tests for Week 2 cleaning and leakage-free feature engineering."""
+"""Unit tests for cleaning and leakage-free feature engineering."""
 
 import unittest
 

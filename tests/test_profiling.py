@@ -1,4 +1,4 @@
-"""Unit tests for Week 1 data loading and profiling modules."""
+"""Unit tests for data loading and profiling modules."""
 
 import tempfile
 import unittest
