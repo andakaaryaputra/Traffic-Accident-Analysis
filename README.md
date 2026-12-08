@@ -45,7 +45,7 @@ Some of the important features include:
 
 **Note:** The original dataset is large and is not included in this repository. A local copy is required to reproduce the complete workflow.
 
-## 🛠️ Tools & Technologies
+## Tools & Technologies
 
 | Category | Technologies |
 |---|---|
